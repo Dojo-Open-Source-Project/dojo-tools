@@ -1,6 +1,6 @@
 {
   "name": "@dojo-tools/rust-bitcoin-wasm",
-  "version": "0.32.102",
+  "version": "0.32.103-buildfix.1",
   "description": "Core rust-bitcoin types and methods exposed to JavaScript through WebAssembly.",
   "license": "AGPL-3.0-only",
   "author": "Katana Cryptographic Ltd.",

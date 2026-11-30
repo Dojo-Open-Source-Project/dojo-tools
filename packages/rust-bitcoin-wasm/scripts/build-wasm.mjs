@@ -9,6 +9,14 @@ const output = fileURLToPath(new URL("../src/wasm/", import.meta.url));
 const manifest = "rust/rust-bitcoin-wasm/Cargo.toml";
 const target = "wasm32-unknown-unknown";
 const buildEnv = { ...process.env };
+// Use libsecp256k1's 32-bit limbs to avoid emulated 128-bit multiplication in WASM.
+// Cargo's cc crate combines these target flags with the caller's other CFLAGS.
+buildEnv.CFLAGS_wasm32_unknown_unknown = [
+  buildEnv.CFLAGS_wasm32_unknown_unknown,
+  "-DUSE_FORCE_WIDEMUL_INT64",
+]
+  .filter(Boolean)
+  .join(" ");
 const options = {
   cwd: root,
   env: buildEnv,

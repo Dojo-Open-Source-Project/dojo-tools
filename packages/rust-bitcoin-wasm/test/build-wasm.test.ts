@@ -41,6 +41,12 @@ if (command === 'cargo') {
   }));
   else {
     writeFileSync(join(root, 'built'), 'yes');
+    writeFileSync(join(root, 'compiler-env'), JSON.stringify({
+      CFLAGS: process.env.CFLAGS,
+      TARGET_CFLAGS: process.env.TARGET_CFLAGS,
+      CFLAGS_wasm32_unknown_unknown: process.env.CFLAGS_wasm32_unknown_unknown,
+      'CFLAGS_wasm32-unknown-unknown': process.env['CFLAGS_wasm32-unknown-unknown'],
+    }));
     console.log(JSON.stringify({ reason: 'compiler-artifact', package_id: 'other', filenames: ['/wrong.wasm'] }));
     console.log(JSON.stringify({ reason: 'compiler-artifact', package_id: 'engine', filenames: [join(root, 'custom target', 'engine.wasm')] }));
   }
@@ -72,6 +78,32 @@ describe.skipIf(process.platform === "win32")(
         join(temporary, "custom target", "engine.wasm"),
       );
     });
+
+    it.each([undefined, "-O2 -DUSER_FLAG=1"])(
+      "selects WASM integer arithmetic while preserving caller flags (%s)",
+      (flags) => {
+        env.CFLAGS = "-DGLOBAL_FLAG=1";
+        env.TARGET_CFLAGS = "-DTARGET_FLAG=1";
+        env["CFLAGS_wasm32-unknown-unknown"] = "-DHYPHEN_FLAG=1";
+        if (flags === undefined) delete env.CFLAGS_wasm32_unknown_unknown;
+        else env.CFLAGS_wasm32_unknown_unknown = flags;
+        const result = spawnSync(process.execPath, [script], {
+          env,
+          encoding: "utf8",
+        });
+        expect(result.status, result.stderr).toBe(0);
+        expect(
+          JSON.parse(readFileSync(join(temporary, "compiler-env"), "utf8")),
+        ).toEqual({
+          CFLAGS: "-DGLOBAL_FLAG=1",
+          TARGET_CFLAGS: "-DTARGET_FLAG=1",
+          "CFLAGS_wasm32-unknown-unknown": "-DHYPHEN_FLAG=1",
+          CFLAGS_wasm32_unknown_unknown: flags
+            ? `${flags} -DUSE_FORCE_WIDEMUL_INT64`
+            : "-DUSE_FORCE_WIDEMUL_INT64",
+        });
+      },
+    );
 
     it("checks prerequisites without building", () => {
       const result = spawnSync(process.execPath, [script, "--check"], {

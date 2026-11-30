@@ -165,7 +165,11 @@ from Cargo's JSON artifact output, including when `CARGO_TARGET_DIR` or Cargo
 configuration changes the target directory. For libsecp256k1, it respects Cargo's
 compiler and archiver overrides, otherwise finding `llvm-ar` on PATH or in the
 pinned toolchain's `llvm-tools` component. Explicit compiler overrides are checked
-by Cargo during compilation. To use a particular LLVM installation:
+by Cargo during compilation. The build appends `-DUSE_FORCE_WIDEMUL_INT64` to
+`CFLAGS_wasm32_unknown_unknown`, selecting libsecp256k1's 32-bit-limb arithmetic
+to avoid software-emulated 128-bit multiplication in WASM. Existing compiler
+flags are preserved, and the setting only applies to the WASM target.
+To use a particular LLVM installation:
 
 ```sh
 export CC_wasm32_unknown_unknown=/path/to/llvm/bin/clang

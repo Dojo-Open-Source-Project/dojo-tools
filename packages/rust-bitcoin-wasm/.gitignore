@@ -1,0 +1,3 @@
+src/wasm/
+rust/rust-bitcoin-wasm/target/
+*.tgz

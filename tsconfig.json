@@ -19,6 +19,7 @@
       "@dojo-tools/auth47": ["./packages/auth47/src/index.ts"],
       "@dojo-tools/bip47": ["./packages/bip47/src/index.ts"],
       "@dojo-tools/bip47/utils": ["./packages/bip47/src/utils.ts"],
+      "@dojo-tools/rust-bitcoin-wasm": ["./packages/rust-bitcoin-wasm/src/index.ts"],
       "@dojo-tools/bitcoin-rpc": ["./packages/bitcoin-rpc/src/index.ts"],
       "@dojo-tools/bitcoinjs-message": ["./packages/bitcoinjs-message/src/index.ts"],
       "@dojo-tools/boltzmann": ["./packages/boltzmann/src/boltzmann.ts"],

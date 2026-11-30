@@ -1,0 +1,64 @@
+{
+  "name": "@dojo-tools/rust-bitcoin-wasm",
+  "version": "0.32.102",
+  "description": "Core rust-bitcoin types and methods exposed to JavaScript through WebAssembly.",
+  "license": "AGPL-3.0-only",
+  "author": "Katana Cryptographic Ltd.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "LICENSE.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "bitcoin",
+    "wasm",
+    "rust",
+    "bip32"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dojo-Open-Source-Project/dojo-tools.git",
+    "directory": "packages/rust-bitcoin-wasm"
+  },
+  "bugs": {
+    "url": "https://github.com/Dojo-Open-Source-Project/dojo-tools/issues"
+  },
+  "scripts": {
+    "build:clean": "rm -rf dist",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build:esm": "node scripts/build-js.mjs",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "pnpm run build:clean && pnpm run build:wasm && pnpm run build:esm && pnpm run build:types",
+    "typescript": "pnpm run build:wasm && pnpm run typescript:check",
+    "test": "pnpm run build:wasm && pnpm run test:run",
+    "lint": "pnpm exec biome lint src/index.ts test scripts",
+    "format": "pnpm exec biome format --write src/index.ts test scripts",
+    "check": "pnpm exec biome check --write src/index.ts test scripts",
+    "prepack": "pnpm run verify",
+    "test:package": "node scripts/test-package.mjs",
+    "check:tools": "node scripts/build-wasm.mjs --check",
+    "typescript:check": "tsc --noEmit",
+    "test:run": "vitest run",
+    "verify": "pnpm run build && pnpm run lint && pnpm run typescript:check && pnpm run test:run"
+  },
+  "devDependencies": {
+    "bip32": "4.0.0",
+    "bitcoinjs-lib": "6.1.10",
+    "tiny-secp256k1": "catalog:"
+  }
+}

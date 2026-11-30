@@ -1,0 +1,21 @@
+[package]
+name = "dojo-rust-bitcoin-wasm"
+version = "0.32.102"
+edition = "2021"
+rust-version = "1.100.0"
+publish = false
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bitcoin = { version = "=0.32.102", features = ["secp-recovery", "base64"] }
+wasm-bindgen = "=0.2.126"
+js-sys = "=0.3.103"
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+panic = "abort"

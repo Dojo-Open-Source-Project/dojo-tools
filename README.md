@@ -6,6 +6,7 @@ Monorepo for TypeScript/JavaScript tools used in the Dojo ecosystem.
 
 - `@dojo-tools/auth47` (`packages/auth47`): Auth47 protocol implementation.
 - `@dojo-tools/bip47` (`packages/bip47`): BIP47/payment code utilities.
+- `@dojo-tools/rust-bitcoin-wasm` (`packages/rust-bitcoin-wasm`): Core rust-bitcoin types and methods compiled to WebAssembly.
 - `@dojo-tools/bitcoin-rpc` (`packages/bitcoin-rpc`): Thin Bitcoin Core RPC client.
 - `@dojo-tools/bitcoinjs-message` (`packages/bitcoinjs-message`): Bitcoin message signing/verifying utilities.
 - `@dojo-tools/boltzmann` (`packages/boltzmann`): Transaction entropy/linkability analysis.

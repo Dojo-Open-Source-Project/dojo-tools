@@ -41,11 +41,11 @@
   "dependencies": {
     "@noble/hashes": "catalog:",
     "@scure/base": "catalog:",
-    "varuint-bitcoin": "^2.0.0"
+    "varuint-bitcoin": "^2.0.1"
   },
   "devDependencies": {
-    "bitcoinjs-lib": "^7.0.1",
-    "ecpair": "^3.0.0",
+    "bitcoinjs-lib": "^7.0.5",
+    "ecpair": "^3.0.2",
     "tiny-secp256k1": "catalog:"
   },
   "engines": {

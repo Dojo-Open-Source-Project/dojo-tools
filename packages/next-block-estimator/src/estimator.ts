@@ -1,4 +1,3 @@
-import type { MessagePort, Worker } from "node:worker_threads";
 import { initEstimator } from "./estimator-worker.js";
 import type { FeeEstimatorOptions, Result } from "./types";
 import { type EventMap, TypedEventEmitter } from "./typesafe-event-emitter.js";
@@ -7,10 +6,17 @@ interface Events extends EventMap {
   data: [Result];
 }
 
+interface EstimatorChannel {
+  postMessage(message: unknown): void;
+  on(event: "message", listener: (data: Result) => void): this;
+  on(event: "error", listener: (error: Error) => void): this;
+  on(event: "exit", listener: (code: number) => void): this;
+}
+
 export type Options = FeeEstimatorOptions & { useWorker?: boolean };
 
 export class FeeEstimator extends TypedEventEmitter<Events> {
-  private readonly estimator: Worker | MessagePort;
+  private readonly estimator: EstimatorChannel;
   private _data: Result;
 
   constructor(options: Options) {

@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@dojo-tools/boltzmann": "workspace:*",
-    "socks": "^2.8.9",
+    "socks": "^2.8.11",
     "undici": "catalog:"
   },
   "repository": {
